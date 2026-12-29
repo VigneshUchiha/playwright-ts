@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { BasePage } from './base.page';
 
 export class CartPage extends BasePage {
@@ -53,6 +54,12 @@ export class CartPage extends BasePage {
   async verifyItem(productName: string): Promise<void> {
     await this.step(`Verify "${productName}" in cart`, async () => {
       await this.ui.expectVisible(this.cartItem(productName), productName);
+    });
+  }
+
+  async verifyItemGone(productName: string): Promise<void> {
+    await this.step(`Verify item gone "${productName}"`, async () => {
+      await expect(this.cartItem(productName)).toBeHidden();
     });
   }
 }
