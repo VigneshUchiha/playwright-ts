@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { BasePage } from './base.page';
 
 export class CheckoutOverviewPage extends BasePage {
@@ -47,5 +48,23 @@ export class CheckoutOverviewPage extends BasePage {
     await this.ui.expectVisible(this.itemSubtotalLabel, 'Item subtotal');
     await this.ui.expectVisible(this.taxLabel, 'Tax');
     await this.ui.expectVisible(this.totalLabel, 'Total');
+  }
+
+  async verifyItemSubtotal(expected: string): Promise<void> {
+    await this.step('Verify item subtotal', async () => {
+      await expect(this.itemSubtotalLabel).toHaveText(expected);
+    });
+  }
+
+  async verifyTax(expected: string): Promise<void> {
+    await this.step('Verify tax', async () => {
+      await expect(this.taxLabel).toHaveText(expected);
+    });
+  }
+
+  async verifyTotal(expected: string): Promise<void> {
+    await this.step('Verify total', async () => {
+      await expect(this.totalLabel).toHaveText(expected);
+    });
   }
 }
