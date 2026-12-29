@@ -8,6 +8,7 @@ import type {
   CheckoutOverviewPage,
   CheckoutCompletePage,
 } from '@/pages/web';
+import { ProductDetailsPage } from '@/pages/web';
 
 export interface ApiFixtures {
   apiClient: ApiClient;
@@ -23,4 +24,5 @@ export interface PageFixtures {
   checkoutInfoPage: CheckoutInfoPage;
   checkoutOverviewPage: CheckoutOverviewPage;
   checkoutCompletePage: CheckoutCompletePage;
+  productDetailsPage: ProductDetailsPage;
 }

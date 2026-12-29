@@ -6,6 +6,7 @@ import {
   CheckoutInfoPage,
   CheckoutOverviewPage,
   CheckoutCompletePage,
+  ProductDetailsPage,
 } from '@/pages/web';
 import type { PageFixtures } from './types';
 
@@ -27,6 +28,9 @@ export const test = base.extend<PageFixtures>({
   },
   checkoutCompletePage: async ({ page }, use) => {
     await use(new CheckoutCompletePage(page));
+  },
+  productDetailsPage: async ({ page }, use) => {
+    await use(new ProductDetailsPage(page));
   },
 });
 

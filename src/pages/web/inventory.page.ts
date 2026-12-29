@@ -33,6 +33,12 @@ export class InventoryPage extends BasePage {
     return this.page.locator('[data-test="logout-sidebar-link"]');
   }
 
+  private productDetailsButton(productName: string): Locator {
+    return this.page
+      .locator('[data-test="inventory-item-description"]')
+      .getByRole('button', { name: `View details for ${productName}` });
+  }
+
   /**
    * Converts a product display name into the data-test slug SauceDemo uses
    * (e.g. "Sauce Labs Backpack" → "sauce-labs-backpack").
@@ -105,6 +111,12 @@ export class InventoryPage extends BasePage {
         return;
       }
       await this.ui.expectText(this.cartBadge, String(expected), 'Cart badge');
+    });
+  }
+
+  async openProduct(productName: string): Promise<void> {
+    await this.step(`Open product "${productName}"`, async () => {
+      await this.ui.click(this.productDetailsButton(productName), 'Product details button');
     });
   }
 }
