@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { BasePage } from './base.page';
 
 export interface CustomerForm {
@@ -26,6 +27,10 @@ export class CheckoutInfoPage extends BasePage {
 
   private get continueButton(): Locator {
     return this.page.locator('[data-test="continue"]');
+  }
+
+  private get errorAlert(): Locator {
+    return this.page.locator('[data-test="error"]');
   }
 
   // Scoped to this page so it doesn't conflict with the overview page's own cancel
@@ -59,5 +64,11 @@ export class CheckoutInfoPage extends BasePage {
 
   async verifyOnInfo(): Promise<void> {
     await this.verifyOnPage();
+  }
+
+  async verifyError(expected: string): Promise<void> {
+    await this.step('Verify error', async () => {
+      await expect(this.errorAlert).toHaveText(expected);
+    });
   }
 }
