@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { BasePage } from './base.page';
 
 export class InventoryPage extends BasePage {
@@ -31,6 +32,10 @@ export class InventoryPage extends BasePage {
 
   private get logoutLink(): Locator {
     return this.page.locator('[data-test="logout-sidebar-link"]');
+  }
+
+  private get productsTitle(): Locator {
+    return this.page.locator('[data-test="title"]');
   }
 
   /**
@@ -105,6 +110,12 @@ export class InventoryPage extends BasePage {
         return;
       }
       await this.ui.expectText(this.cartBadge, String(expected), 'Cart badge');
+    });
+  }
+
+  async verifyTitle(expectedTitle: string): Promise<void> {
+    await this.step(`Verify title "${expectedTitle}"`, async () => {
+      await expect(this.productsTitle).toHaveText(expectedTitle);
     });
   }
 }
