@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { BasePage } from './base.page';
 import { ROUTES } from '@config/routes.config';
 
@@ -46,5 +47,9 @@ export class LoginPage extends BasePage {
       await this.ui.expectVisible(this.errorMessage, 'Login error banner');
       await this.ui.expectContainsText(this.errorMessage, expected, 'Login error text');
     });
+  }
+
+  async verifyLoginButtonVisible(): Promise<void> {
+    await expect(this.loginButton).toBeVisible();
   }
 }
