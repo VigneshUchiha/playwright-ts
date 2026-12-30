@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { BasePage } from './base.page';
 
 export class InventoryPage extends BasePage {
@@ -31,6 +32,13 @@ export class InventoryPage extends BasePage {
 
   private get logoutLink(): Locator {
     return this.page.locator('[data-test="logout-sidebar-link"]');
+  }
+
+  private get firstProduct(): Locator {
+    return this.page
+      .locator('[data-test="inventory-item"]')
+      .first()
+      .locator('.inventory_item_name');
   }
 
   /**
@@ -105,6 +113,18 @@ export class InventoryPage extends BasePage {
         return;
       }
       await this.ui.expectText(this.cartBadge, String(expected), 'Cart badge');
+    });
+  }
+
+  async verifySort(value: string): Promise<void> {
+    await this.step(`Verify sort "${value}"`, async () => {
+      await expect(this.sortDropdown).toHaveValue(value);
+    });
+  }
+
+  async verifyFirstProduct(productName: string): Promise<void> {
+    await this.step(`Verify first product "${productName}"`, async () => {
+      await expect(this.firstProduct).toHaveText(productName);
     });
   }
 }
